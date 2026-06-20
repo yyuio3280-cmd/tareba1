@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الإعدادات - ensgrano</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --border: #efefef;
+            --primary: #FF3B8A;
+            --secondary: #8A3BFF;
+            --gradient: linear-gradient(45deg, var(--primary), var(--secondary));
+            --gray: #FFFFFF;
+            --light: #262626;
+            --light-gray: #8E8E8E;
+            --shadow-optimized: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            padding-top: 64px;
+        }
+
+        /* ===== TOP NAV ===== */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--gray);
+            border-bottom: 1px solid var(--border);
+            padding: 0 4%;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: var(--shadow-optimized);
+            height: 64px;
+        }
+
+        .top-nav .back-btn {
+            font-size: 24px;
+            color: var(--light);
+            cursor: pointer;
+            padding: 4px 10px;
+            border: none;
+            background: none;
+        }
+
+        .top-nav .logo {
+            font-size: 26px;
+            font-weight: 400;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Great Vibes', cursive !important;
+            letter-spacing: 1px;
+            flex: 1;
+            text-align: center;
+        }
+
+        /* ===== SETTINGS CONTAINER ===== */
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 16px 80px;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 16px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-optimized);
+        }
+
+        .settings-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-section h3 i {
+            color: var(--primary);
+            font-size: 20px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .settings-field {
+            margin-bottom: 14px;
+        }
+
+        .settings-field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 6px;
+        }
+
+        .settings-field .field-value {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fafafa;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            min-height: 48px;
+        }
+
+        .settings-field .field-value span {
+            flex: 1;
+            font-size: 15px;
+            color: var(--light);
+        }
+
+        .settings-field .field-value .edit-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+
+        .settings-field .field-value .edit-btn:hover {
+            background: #f0f0f0;
+            border-radius: 6px;
+        }
+
+        .settings-field .field-input {
+            display: none;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .settings-field .field-input.active {
+            display: flex;
+        }
+
+        .settings-field .field-input input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fafafa;
+        }
+
+        .settings-field .field-input input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .settings-field .field-input .save-btn {
+            padding: 8px 16px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .settings-field .field-input .cancel-btn {
+            padding: 8px 12px;
+            background: #f0f0f0;
+            color: var(--light);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* ===== LANGUAGE SELECTOR ===== */
+        .language-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .language-option {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: #fafafa;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--light);
+            transition: all 0.2s ease;
+        }
+
+        .language-option:hover {
+            background: #f0f0f0;
+        }
+
+        .language-option.active {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* ===== PASSWORD CHANGE ===== */
+        .password-field {
+            margin-bottom: 12px;
+        }
+
+        .password-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 4px;
+        }
+
+        .password-field input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fafafa;
+        }
+
+        .password-field input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .password-error {
+            color: #ff3b30;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .password-error.active {
+            display: block;
+        }
+
+        .change-password-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .change-password-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ===== BLOCKED LIST ===== */
+        .blocked-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .blocked-item:last-child {
+            border-bottom: none;
+        }
+
+        .blocked-item img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+
+        .blocked-item .name {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .blocked-item .unblock-btn {
+            padding: 6px 16px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .blocked-item .unblock-btn:hover {
+            background: #ffe5ec;
+        }
+
+        .no-blocked {
+            text-align: center;
+            color: var(--light-gray);
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        .no-blocked i {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+            color: #ccc;
+        }
+
+        /* ===== NOTIFICATION ===== */
+        .custom-notification {
+            position: fixed;
+            top: 74px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            z-index: 3000;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            animation: fadeInOut 2s ease forwards;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-20px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+
+        .progress-bar-container {
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: transparent;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--gradient);
+            transition: width 0.1s linear;
+            border-radius: 0 2px 2px 0;
+        }
+
+        .progress-bar.complete {
+            width: 100% !important;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .top-nav { padding: 0 4%; height: 64px; }
+            .top-nav .logo { font-size: 22px; }
+            .settings-container { padding: 16px 12px 80px; }
+            .settings-section { padding: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAV -->
+    <nav class="top-nav">
+        <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-right"></i></button>
+        <div class="logo">ensgrano</div>
+        <div style="width:40px;"></div> <!-- spacer -->
+    </nav>
+
+    <div class="progress-bar-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- SETTINGS CONTENT -->
+    <div class="settings-container" id="settingsContainer">
+
+        <!-- معلومات الحساب -->
+        <div class="settings-section">
+            <h3><i class="fas fa-user-circle"></i> <span data-lang="account">معلومات الحساب</span></h3>
+
+            <!-- البريد الإلكتروني -->
+            <div class="settings-field">
+                <label data-lang="email">البريد الإلكتروني</label>
+                <div class="field-value" id="emailDisplay">
+                    <span id="emailText">user@example.com</span>
+                    <button class="edit-btn" onclick="editField('email')"><i class="fas fa-pen"></i></button>
+                </div>
+                <div class="field-input" id="emailInput">
+                    <input type="email" id="emailInputField" placeholder="example@mail.com" />
+                    <button class="save-btn" onclick="saveField('email')">حفظ</button>
+                    <button class="cancel-btn" onclick="cancelEdit('email')">إلغاء</button>
+                </div>
+            </div>
+
+            <!-- رقم الهاتف -->
+            <div class="settings-field">
+                <label data-lang="phone">رقم الهاتف</label>
+                <div class="field-value" id="phoneDisplay">
+                    <span id="phoneText">+966 50 000 0000</span>
+                    <button class="edit-btn" onclick="editField('phone')"><i class="fas fa-pen"></i></button>
+                </div>
+                <div class="field-input" id="phoneInput">
+                    <input type="tel" id="phoneInputField" placeholder="+966 50 000 0000" />
+                    <button class="save-btn" onclick="saveField('phone')">حفظ</button>
+                    <button class="cancel-btn" onclick="cancelEdit('phone')">إلغاء</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- اللغة -->
+        <div class="settings-section">
+            <h3><i class="fas fa-globe"></i> <span data-lang="language">اللغة</span></h3>
+            <div class="language-options" id="languageOptions">
+                <div class="language-option active" data-lang-code="ar" onclick="changeLanguage('ar')">العربية</div>
+                <div class="language-option" data-lang-code="fr" onclick="changeLanguage('fr')">Français</div>
+                <div class="language-option" data-lang-code="en" onclick="changeLanguage('en')">English</div>
+            </div>
+        </div>
+
+        <!-- تغيير كلمة المرور -->
+        <div class="settings-section">
+            <h3><i class="fas fa-lock"></i> <span data-lang="change_password">تغيير كلمة المرور</span></h3>
+            <div class="password-field">
+                <label data-lang="current_password">كلمة المرور الحالية</label>
+                <input type="password" id="currentPassword" placeholder="••••••••" />
+            </div>
+            <div class="password-field">
+                <label data-lang="new_password">كلمة المرور الجديدة</label>
+                <input type="password" id="newPassword" placeholder="••••••••" />
+            </div>
+            <div class="password-field">
+                <label data-lang="confirm_password">تأكيد كلمة المرور الجديدة</label>
+                <input type="password" id="confirmPassword" placeholder="••••••••" />
+            </div>
+            <div class="password-error" id="passwordError"></div>
+            <button class="change-password-btn" onclick="changePassword()">
+                <span data-lang="change_btn">تغيير كلمة المرور</span>
+            </button>
+        </div>
+
+        <!-- قائمة الحضر -->
+        <div class="settings-section">
+            <h3><i class="fas fa-ban"></i> <span data-lang="blocked_list">قائمة الحضر</span></h3>
+            <div id="blockedListContainer">
+                <!-- سيتم ملؤها بواسطة JS -->
+                <div class="no-blocked">
+                    <i class="fas fa-check-circle"></i>
+                    <span data-lang="no_blocked">لا يوجد مستخدمين محظورين</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ========== DATA (محاكاة) ==========
+        let userData = {
+            email: 'user@example.com',
+            phone: '+966 50 000 0000',
+            password: '123456', // كلمة المرور الحالية (للمحاكاة)
+            blockedUsers: [
+                { id: 1, name: 'أحمد', avatar: 'https://i.pravatar.cc/100?u=1' },
+                { id: 2, name: 'سارة', avatar: 'https://i.pravatar.cc/100?u=2' },
+            ]
+        };
+
+        // تحميل من localStorage إن وجد
+        function loadData() {
+            const stored = localStorage.getItem('ensgrano_settings');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    userData = { ...userData, ...parsed };
+                } catch (e) {}
+            }
+        }
+        loadData();
+
+        function saveData() {
+            localStorage.setItem('ensgrano_settings', JSON.stringify(userData));
+        }
+
+        // ========== ترجمة ==========
+        const translations = {
+            ar: {
+                account: 'معلومات الحساب',
+                email: 'البريد الإلكتروني',
+                phone: 'رقم الهاتف',
+                language: 'اللغة',
+                change_password: 'تغيير كلمة المرور',
+                current_password: 'كلمة المرور الحالية',
+                new_password: 'كلمة المرور الجديدة',
+                confirm_password: 'تأكيد كلمة المرور الجديدة',
+                change_btn: 'تغيير كلمة المرور',
+                blocked_list: 'قائمة الحضر',
+                no_blocked: 'لا يوجد مستخدمين محظورين',
+            },
+            fr: {
+                account: 'Informations du compte',
+                email: 'Adresse e-mail',
+                phone: 'Numéro de téléphone',
+                language: 'Langue',
+                change_password: 'Changer le mot de passe',
+                current_password: 'Mot de passe actuel',
+                new_password: 'Nouveau mot de passe',
+                confirm_password: 'Confirmer le nouveau mot de passe',
+                change_btn: 'Changer le mot de passe',
+                blocked_list: 'Liste des bloqués',
+                no_blocked: 'Aucun utilisateur bloqué',
+            },
+            en: {
+                account: 'Account Information',
+                email: 'Email',
+                phone: 'Phone Number',
+                language: 'Language',
+                change_password: 'Change Password',
+                current_password: 'Current Password',
+                new_password: 'New Password',
+                confirm_password: 'Confirm New Password',
+                change_btn: 'Change Password',
+                blocked_list: 'Blocked List',
+                no_blocked: 'No blocked users',
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const elements = document.querySelectorAll('[data-lang]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            // تحديث الخيارات النشطة
+            document.querySelectorAll('.language-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.langCode === lang);
+            });
+            // تحديث اتجاه الصفحة
+            if (lang === 'ar') {
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+            } else {
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = lang;
+            }
+            // حفظ تفضيل اللغة
+            localStorage.setItem('ensgrano_lang', lang);
+        }
+
+        function changeLanguage(lang) {
+            applyLanguage(lang);
+            showNotification('تم تغيير اللغة');
+        }
+
+        // تحميل اللغة المحفوظة
+        const savedLang = localStorage.getItem('ensgrano_lang') || 'ar';
+        applyLanguage(savedLang);
+
+        // ========== عرض البيانات ==========
+        function renderData() {
+            document.getElementById('emailText').textContent = userData.email;
+            document.getElementById('phoneText').textContent = userData.phone;
+            renderBlockedList();
+        }
+        renderData();
+
+        // ========== تعديل الحقول ==========
+        function editField(field) {
+            const display = document.getElementById(field + 'Display');
+            const inputDiv = document.getElementById(field + 'Input');
+            const inputField = document.getElementById(field + 'InputField');
+            display.style.display = 'none';
+            inputDiv.classList.add('active');
+            if (field === 'email') {
+                inputField.value = userData.email;
+            } else if (field === 'phone') {
+                inputField.value = userData.phone;
+            }
+            inputField.focus();
+        }
+
+        function cancelEdit(field) {
+            const display = document.getElementById(field + 'Display');
+            const inputDiv = document.getElementById(field + 'Input');
+            display.style.display = 'flex';
+            inputDiv.classList.remove('active');
+        }
+
+        function saveField(field) {
+            const inputField = document.getElementById(field + 'InputField');
+            const value = inputField.value.trim();
+            if (!value) {
+                showNotification('الرجاء إدخال قيمة صحيحة');
+                return;
+            }
+            if (field === 'email' && !value.includes('@')) {
+                showNotification('بريد إلكتروني غير صحيح');
+                return;
+            }
+            if (field === 'phone' && value.length < 6) {
+                showNotification('رقم هاتف غير صحيح');
+                return;
+            }
+
+            showProgressBar();
+            setTimeout(() => {
+                if (field === 'email') userData.email = value;
+                else if (field === 'phone') userData.phone = value;
+                saveData();
+                renderData();
+                cancelEdit(field);
+                completeProgressBar();
+                showNotification('تم التحديث بنجاح');
+            }, 1000);
+        }
+
+        // ========== تغيير كلمة المرور ==========
+        function changePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+            const errorEl = document.getElementById('passwordError');
+
+            errorEl.classList.remove('active');
+            errorEl.textContent = '';
+
+            if (!current || !newPass || !confirm) {
+                errorEl.textContent = 'يرجى ملء جميع الحقول';
+                errorEl.classList.add('active');
+                return;
+            }
+
+            if (current !== userData.password) {
+                errorEl.textContent = 'كلمة المرور الحالية غير صحيحة';
+                errorEl.classList.add('active');
+                return;
+            }
+
+            if (newPass.length < 6) {
+                errorEl.textContent = 'كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل';
+                errorEl.classList.add('active');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                errorEl.textContent = 'كلمة المرور الجديدة وتأكيدها غير متطابقين';
+                errorEl.classList.add('active');
+                return;
+            }
+
+            showProgressBar();
+            setTimeout(() => {
+                userData.password = newPass;
+                saveData();
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+                completeProgressBar();
+                showNotification('تم تغيير كلمة المرور بنجاح');
+            }, 1200);
+        }
+
+        // ========== قائمة الحضر ==========
+        function renderBlockedList() {
+            const container = document.getElementById('blockedListContainer');
+            const blocked = userData.blockedUsers || [];
+
+            if (blocked.length === 0) {
+                container.innerHTML = `
+                    <div class="no-blocked">
+                        <i class="fas fa-check-circle"></i>
+                        <span data-lang="no_blocked">لا يوجد مستخدمين محظورين</span>
+                    </div>
+                `;
+                // إعادة تطبيق الترجمة على العنصر الجديد
+                const span = container.querySelector('[data-lang]');
+                if (span) {
+                    const key = span.getAttribute('data-lang');
+                    if (translations[currentLang] && translations[currentLang][key]) {
+                        span.textContent = translations[currentLang][key];
+                    }
+                }
+                return;
+            }
+
+            let html = '';
+            blocked.forEach((user, index) => {
+                html += `
+                    <div class="blocked-item">
+                        <img src="${user.avatar || 'https://i.pravatar.cc/100?u=' + user.id}" alt="${user.name}" />
+                        <span class="name">${user.name}</span>
+                        <button class="unblock-btn" onclick="unblockUser(${index})">إلغاء الحظر</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function unblockUser(index) {
+            const blocked = userData.blockedUsers;
+            if (index >= 0 && index < blocked.length) {
+                const name = blocked[index].name;
+                blocked.splice(index, 1);
+                saveData();
+                renderBlockedList();
+                showNotification(`تم إلغاء حظر ${name}`);
+            }
+        }
+
+        // ========== UTILITY ==========
+        function showProgressBar() {
+            const bar = document.getElementById('progressBar');
+            const container = document.getElementById('progressContainer');
+            clearInterval(window.progressInterval);
+            bar.style.width = '0%';
+            bar.classList.remove('complete');
+            container.style.display = 'block';
+            let width = 0;
+            window.progressInterval = setInterval(() => {
+                width += Math.random() * 15 + 5;
+                if (width >= 90) { width = 90; clearInterval(window.progressInterval); }
+                bar.style.width = width + '%';
+            }, 100);
+        }
+
+        function completeProgressBar() {
+            const bar = document.getElementById('progressBar');
+            const container = document.getElementById('progressContainer');
+            clearInterval(window.progressInterval);
+            bar.style.width = '100%';
+            bar.classList.add('complete');
+            setTimeout(() => { container.style.display = 'none'; bar.style.width = '0%'; bar.classList.remove('complete'); }, 600);
+        }
+
+        function showNotification(message) {
+            const existing = document.querySelector('.custom-notification');
+            if (existing) existing.remove();
+            const notif = document.createElement('div');
+            notif.className = 'custom-notification';
+            notif.textContent = message;
+            document.body.appendChild(notif);
+            setTimeout(() => { if (notif.parentNode) notif.remove(); }, 2000);
+        }
+
+        function goBack() {
+            window.history.back();
+            // أو الانتقال إلى الصفحة الرئيسية إذا لم توجد history
+            // window.location.href = '222.33.html';
+        }
+
+        // ========== إضافة مستخدمين محظورين وهميين إضافيين (للتجربة) ==========
+        // يمكن إضافة بعض البيانات الافتراضية
+        if (!localStorage.getItem('ensgrano_settings')) {
+            // أول تشغيل: نضع بيانات افتراضية
+            userData.blockedUsers = [
+                { id: 1, name: 'أحمد', avatar: 'https://i.pravatar.cc/100?u=1' },
+                { id: 2, name: 'سارة', avatar: 'https://i.pravatar.cc/100?u=2' },
+            ];
+            saveData();
+            renderBlockedList();
+        }
+
+        // ========== ربط زر الرجوع ==========
+        // في حالة عدم وجود history، نوجه إلى الصفحة الرئيسية
+        // يمكن تعديل الرابط حسب اسم ملف الصفحة الرئيسية
+        // ولكننا سنستخدم window.history.back() وسنضيف fallback
+        window.goBack = function() {
+            if (document.referrer && document.referrer.includes(window.location.host)) {
+                window.history.back();
+            } else {
+                window.location.href = '222.33.html'; // تغيير حسب اسم الملف الرئيسي
+            }
+        };
+
+        console.log('Settings page loaded successfully.');
+    </script>
+</body>
+</html>
